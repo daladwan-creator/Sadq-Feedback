@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم جودة الدعم — Sadq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #00b53a; --green-dark: #009030; --green-light: #e8f9ee; --green-mid: #b3ecc5;
+    --text-primary: #0d1a12; --text-secondary: #4a6358; --text-muted: #8aaa98;
+    --bg: #f4f8f5; --surface: #ffffff; --border: #d6e8dc;
+    --radius: 14px; --radius-sm: 8px;
+    --shadow: 0 2px 12px rgba(0,181,58,0.07), 0 1px 3px rgba(0,0,0,0.06);
+  }
+  body { font-family: 'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 32px 16px 60px; color: var(--text-primary); }
+  body::before { content:''; position:fixed; inset:0; background-image: radial-gradient(circle at 80% 10%,rgba(0,181,58,0.06) 0%,transparent 50%), radial-gradient(circle at 10% 90%,rgba(0,181,58,0.04) 0%,transparent 45%); pointer-events:none; z-index:0; }
+  .wrapper { width:100%; max-width:620px; position:relative; z-index:1; }
+  .header { text-align:center; margin-bottom:28px; }
+  .logo-area { display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+  .logo-area img { height:52px; width:auto; }
+  .header-divider { width:40px; height:3px; background:var(--green); border-radius:2px; margin:0 auto 16px; }
+  .header h1 { font-size:22px; font-weight:600; color:var(--text-primary); margin-bottom:8px; line-height:1.4; }
+  .header p { font-size:14px; color:var(--text-secondary); line-height:1.7; max-width:440px; margin:0 auto; }
+  .ticket-info { background:var(--green-light); border:1px solid var(--green-mid); border-radius:var(--radius-sm); padding:12px 16px; margin-bottom:24px; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-secondary); }
+  .ticket-info svg { width:16px; height:16px; stroke:var(--green); flex-shrink:0; }
+  .ticket-info strong { color:var(--green-dark); font-weight:600; }
+  .card { background:var(--surface); border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow); padding:32px; margin-bottom:16px; animation:slideUp 0.4s ease both; }
+  .card:nth-child(2){animation-delay:.05s} .card:nth-child(3){animation-delay:.1s}
+  @keyframes slideUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+  .section-label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-bottom:20px; display:flex; align-items:center; gap:6px; }
+  .section-label::before { content:''; display:block; width:4px; height:16px; background:var(--green); border-radius:2px; }
+  .rating-group { display:flex; flex-direction:column; gap:20px; }
+  .rating-item { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .rating-label { font-size:14px; color:var(--text-primary); font-weight:500; flex:1; line-height:1.4; }
+  .rating-label span { display:block; font-size:12px; font-weight:400; color:var(--text-muted); margin-top:2px; }
+  .stars { display:flex; gap:4px; direction:ltr; flex-shrink:0; }
+  .stars input[type="radio"] { display:none; }
+  .stars label { cursor:pointer; width:32px; height:32px; display:flex; align-items:center; justify-content:center; transition:transform .15s; }
+  .stars label:hover { transform:scale(1.15); }
+  .stars label svg { width:26px; height:26px; transition:all .15s; }
+  .stars label svg .sp { fill:#d6e8dc; stroke:#c0d8c8; stroke-width:1; transition:all .15s; }
+  .stars:has(input:nth-child(1):checked) label:nth-child(2) svg .sp { fill:var(--green); stroke:var(--green-dark); }
+  .stars:has(input:nth-child(3):checked) label:nth-child(2) svg .sp,
+  .stars:has(input:nth-child(3):checked) label:nth-child(4) svg .sp { fill:var(--green); stroke:var(--green-dark); }
+  .stars:has(input:nth-child(5):checked) label:nth-child(2) svg .sp,
+  .stars:has(input:nth-child(5):checked) label:nth-child(4) svg .sp,
+  .stars:has(input:nth-child(5):checked) label:nth-child(6) svg .sp { fill:var(--green); stroke:var(--green-dark); }
+  .stars:has(input:nth-child(7):checked) label:nth-child(2) svg .sp,
+  .stars:has(input:nth-child(7):checked) label:nth-child(4) svg .sp,
+  .stars:has(input:nth-child(7):checked) label:nth-child(6) svg .sp,
+  .stars:has(input:nth-child(7):checked) label:nth-child(8) svg .sp { fill:var(--green); stroke:var(--green-dark); }
+  .stars:has(input:nth-child(9):checked) label:nth-child(2) svg .sp,
+  .stars:has(input:nth-child(9):checked) label:nth-child(4) svg .sp,
+  .stars:has(input:nth-child(9):checked) label:nth-child(6) svg .sp,
+  .stars:has(input:nth-child(9):checked) label:nth-child(8) svg .sp,
+  .stars:has(input:nth-child(9):checked) label:nth-child(10) svg .sp { fill:var(--green); stroke:var(--green-dark); }
+  .divider { height:1px; background:var(--border); margin:24px 0; }
+  .overall-group { display:flex; justify-content:center; gap:12px; direction:ltr; flex-wrap:wrap; }
+  .overall-btn { display:flex; flex-direction:column; align-items:center; gap:6px; padding:14px 18px; border:1.5px solid var(--border); border-radius:12px; cursor:pointer; transition:all .18s; min-width:80px; background:transparent; font-family:inherit; }
+  .overall-btn:hover,.overall-btn.selected { border-color:var(--green); background:var(--green-light); }
+  .overall-btn.selected .emoji { transform:scale(1.2); }
+  .emoji { font-size:26px; transition:transform .18s; line-height:1; }
+  .emoji-label { font-size:11px; color:var(--text-secondary); white-space:nowrap; }
+  .field-group { display:flex; flex-direction:column; gap:8px; }
+  .field-label { font-size:14px; font-weight:500; color:var(--text-primary); }
+  .field-label.optional::after { content:'اختياري'; font-size:11px; font-weight:400; color:var(--text-muted); margin-right:6px; }
+  textarea { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:14px; color:var(--text-primary); background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm); padding:14px 16px; resize:vertical; min-height:100px; width:100%; transition:border-color .15s,box-shadow .15s; line-height:1.6; outline:none; direction:rtl; }
+  textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(0,181,58,0.12); background:#fff; }
+  textarea::placeholder { color:var(--text-muted); }
+  .recommend-group { display:flex; gap:12px; }
+  .rec-btn { flex:1; padding:12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; font-family:inherit; font-size:14px; font-weight:500; color:var(--text-secondary); background:transparent; transition:all .18s; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .rec-btn:hover,.rec-btn.selected { border-color:var(--green); color:var(--green-dark); background:var(--green-light); }
+  .rec-btn.selected { font-weight:600; }
+  .submit-btn { width:100%; padding:16px; background:var(--green); color:#fff; font-family:'IBM Plex Sans Arabic',sans-serif; font-size:16px; font-weight:600; border:none; border-radius:var(--radius); cursor:pointer; transition:background .18s,transform .12s,box-shadow .18s; box-shadow:0 4px 16px rgba(0,181,58,0.3); }
+  .submit-btn:hover { background:var(--green-dark); box-shadow:0 6px 20px rgba(0,181,58,0.4); }
+  .submit-btn:active { transform:scale(0.99); }
+  .submit-btn:disabled { opacity:.6; cursor:not-allowed; }
+  .success-screen { display:none; text-align:center; padding:48px 24px; }
+  .success-icon { width:72px; height:72px; background:var(--green); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; animation:popIn .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .success-icon svg { width:36px; height:36px; stroke:#fff; stroke-width:2.5; fill:none; }
+  .success-screen h2 { font-size:22px; font-weight:600; color:var(--text-primary); margin-bottom:10px; }
+  .success-screen p { font-size:14px; color:var(--text-secondary); line-height:1.7; }
+  .error-msg { background:#fff0f0; border:1px solid #ffcccc; border-radius:var(--radius-sm); padding:12px 16px; font-size:13px; color:#cc0000; margin-bottom:12px; display:none; }
+  .footer { text-align:center; font-size:12px; color:var(--text-muted); margin-top:8px; }
+  .footer a { color:var(--green); text-decoration:none; }
+  @media(max-width:480px){ .card{padding:24px 18px} .rating-item{flex-direction:column;align-items:flex-start;gap:8px} .header h1{font-size:19px} }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="logo-area">
+      <img src="data:image/png;base64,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" alt="Sadq Logo">
+    </div>
+    <div class="header-divider"></div>
+    <h1>كيف كانت تجربتك مع فريق الدعم؟</h1>
+    <p>رأيك يساعدنا على تحسين خدمتنا. يستغرق التقييم أقل من دقيقة.</p>
+  </div>
+
+  <div class="ticket-info">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="12" rx="2"/>
+      <path d="M12 12h.01"/><path d="M7 12h.01"/><path d="M17 12h.01"/>
+    </svg>
+    <span>تذكرة الدعم — تم إغلاقها بنجاح ✓</span>
+  </div>
+
+  <div class="error-msg" id="errorMsg">يرجى إكمال جميع التقييمات قبل الإرسال</div>
+
+  <form id="feedbackForm">
+    <div class="card">
+      <div class="section-label">تقييم جودة الخدمة</div>
+      <div class="rating-group">
+
+        <div class="rating-item">
+          <div class="rating-label">وضوح الرد<span>هل كان الرد واضحاً وسهل الفهم؟</span></div>
+          <div class="stars">
+            <input type="radio" name="clarity" id="c1" value="1"><label for="c1"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="clarity" id="c2" value="2"><label for="c2"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="clarity" id="c3" value="3"><label for="c3"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="clarity" id="c4" value="4"><label for="c4"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="clarity" id="c5" value="5"><label for="c5"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+          </div>
+        </div>
+
+        <div class="rating-item">
+          <div class="rating-label">دقة الحل<span>هل تم حل مشكلتك بشكل صحيح؟</span></div>
+          <div class="stars">
+            <input type="radio" name="solution" id="s1" value="1"><label for="s1"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="solution" id="s2" value="2"><label for="s2"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="solution" id="s3" value="3"><label for="s3"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="solution" id="s4" value="4"><label for="s4"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="solution" id="s5" value="5"><label for="s5"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+          </div>
+        </div>
+
+        <div class="rating-item">
+          <div class="rating-label">سرعة الاستجابة<span>هل كان وقت الرد مناسباً؟</span></div>
+          <div class="stars">
+            <input type="radio" name="response_time" id="r1" value="1"><label for="r1"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="response_time" id="r2" value="2"><label for="r2"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="response_time" id="r3" value="3"><label for="r3"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="response_time" id="r4" value="4"><label for="r4"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="response_time" id="r5" value="5"><label for="r5"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+          </div>
+        </div>
+
+        <div class="rating-item">
+          <div class="rating-label">الاحترافية والتواصل<span>هل كان فريق الدعم محترفاً؟</span></div>
+          <div class="stars">
+            <input type="radio" name="professionalism" id="p1" value="1"><label for="p1"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="professionalism" id="p2" value="2"><label for="p2"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="professionalism" id="p3" value="3"><label for="p3"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="professionalism" id="p4" value="4"><label for="p4"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="professionalism" id="p5" value="5"><label for="p5"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+          </div>
+        </div>
+
+        <div class="rating-item">
+          <div class="rating-label">حل المشكلة بالكامل<span>هل تم حل مشكلتك بشكل كامل؟</span></div>
+          <div class="stars">
+            <input type="radio" name="resolution" id="res1" value="1"><label for="res1"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="resolution" id="res2" value="2"><label for="res2"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="resolution" id="res3" value="3"><label for="res3"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="resolution" id="res4" value="4"><label for="res4"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+            <input type="radio" name="resolution" id="res5" value="5"><label for="res5"><svg viewBox="0 0 24 24"><path class="sp" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">التقييم العام والملاحظات</div>
+      <div class="field-group" style="margin-bottom:24px;">
+        <div class="field-label">ما هو انطباعك العام عن تجربة الدعم؟</div>
+        <div class="overall-group">
+          <button type="button" class="overall-btn" data-value="1" onclick="selectOverall(this)"><span class="emoji">😞</span><span class="emoji-label">سيئة</span></button>
+          <button type="button" class="overall-btn" data-value="2" onclick="selectOverall(this)"><span class="emoji">😐</span><span class="emoji-label">مقبولة</span></button>
+          <button type="button" class="overall-btn" data-value="3" onclick="selectOverall(this)"><span class="emoji">🙂</span><span class="emoji-label">جيدة</span></button>
+          <button type="button" class="overall-btn" data-value="4" onclick="selectOverall(this)"><span class="emoji">😊</span><span class="emoji-label">ممتازة</span></button>
+          <button type="button" class="overall-btn" data-value="5" onclick="selectOverall(this)"><span class="emoji">🤩</span><span class="emoji-label">رائعة!</span></button>
+        </div>
+        <input type="hidden" name="overall" id="overall-value">
+      </div>
+      <div class="divider"></div>
+      <div class="field-group" style="margin-bottom:24px;">
+        <div class="field-label optional">هل لديك تعليق إضافي؟</div>
+        <textarea name="comment" placeholder="شاركنا أي ملاحظات أو مقترحات لتحسين خدمتنا..."></textarea>
+      </div>
+      <div class="divider"></div>
+      <div class="field-group">
+        <div class="field-label">هل ستوصي بـ Sadq لشركات أخرى؟</div>
+        <div class="recommend-group">
+          <button type="button" class="rec-btn" data-value="yes" onclick="selectRec(this)">👍 نعم، بالتأكيد</button>
+          <button type="button" class="rec-btn" data-value="no" onclick="selectRec(this)">👎 لا أعتقد</button>
+        </div>
+        <input type="hidden" name="recommend" id="rec-value">
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">إرسال التقييم ←</button>
+  </form>
+
+  <div class="card success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>شكراً على تقييمك!</h2>
+    <p>تقييمك وصلنا وسيساعدنا على تحسين خدمتنا.<br>نقدر ثقتك بـ Sadq ونتطلع لخدمتك دائماً.</p>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Sadq — منصة التوقيع الرقمي المعتمدة · <a href="https://sadq.sa">sadq.sa</a></p>
+  </div>
+</div>
+
+<script>
+  function selectOverall(btn) {
+    document.querySelectorAll('.overall-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('overall-value').value = btn.dataset.value;
+  }
+  function selectRec(btn) {
+    document.querySelectorAll('.rec-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    document.getElementById('rec-value').value = btn.dataset.value;
+  }
+
+  document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const fd = new FormData(this);
+    const data = Object.fromEntries(fd.entries());
+    const required = ['clarity','solution','response_time','professionalism','resolution','overall'];
+    const missing = required.filter(k => !data[k]);
+    const errMsg = document.getElementById('errorMsg');
+
+    if (missing.length > 0) {
+      errMsg.style.display = 'block';
+      errMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    errMsg.style.display = 'none';
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'جاري الإرسال...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          access_key: 'de83f31f-e11d-4ca0-b512-ddd24e8972e9',
+          subject: 'تقييم جديد — Sadq Support Ticket',
+          from_name: 'Sadq Feedback Form',
+          clarity: data.clarity + '/5',
+          solution: data.solution + '/5',
+          response_time: data.response_time + '/5',
+          professionalism: data.professionalism + '/5',
+          resolution: data.resolution + '/5',
+          overall: data.overall + '/5',
+          comment: data.comment || 'لا يوجد تعليق',
+          recommend: data.recommend === 'yes' ? 'نعم' : 'لا'
+        })
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('feedbackForm').style.display = 'none';
+        document.querySelector('.ticket-info').style.display = 'none';
+        document.getElementById('errorMsg').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+      } else {
+        throw new Error('failed');
+      }
+    } catch {
+      btn.textContent = 'إرسال التقييم ←';
+      btn.disabled = false;
+      errMsg.textContent = 'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى';
+      errMsg.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
